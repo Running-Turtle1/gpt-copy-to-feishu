@@ -1,0 +1,40 @@
+{
+  "manifest_version": 3,
+  "name": "GPT Copy to Feishu",
+  "version": "0.1.1",
+  "description": "按选区复制公式和 Markdown 表格。提取 LaTeX，公式并回正文，支持整条回答与手动转换。仅在本地处理。",
+  "permissions": [
+    "storage",
+    "clipboardWrite",
+    "contextMenus"
+  ],
+  "action": {
+    "default_popup": "popup.html",
+    "default_title": "GPT Copy to Feishu · 格式设置和手动转换"
+  },
+  "background": {
+    "service_worker": "menu.js"
+  },
+  "icons": {
+    "16": "icons/16.png",
+    "32": "icons/32.png",
+    "48": "icons/48.png",
+    "128": "icons/128.png"
+  },
+  "content_scripts": [
+    {
+      "matches": [
+        "https://chatgpt.com/*",
+        "https://chat.openai.com/*"
+      ],
+      "js": [
+        "vendor/marked.umd.js",
+        "math.js",
+        "format.js",
+        "selection.js",
+        "content.js"
+      ],
+      "run_at": "document_idle"
+    }
+  ]
+}

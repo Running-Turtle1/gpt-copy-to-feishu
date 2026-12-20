@@ -1,0 +1,53 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>GPT Copy to Feishu</title>
+<link rel="icon" href="icons/32.png">
+<link rel="stylesheet" href="popup.css">
+<script defer src="vendor/marked.umd.js"></script>
+<script defer src="math.js"></script>
+<script defer src="format.js"></script>
+<script defer src="popup.js"></script>
+</head>
+<body>
+<main>
+<header><img src="icons/48.png" width="36" height="36" alt=""><div><h1>GPT Copy to Feishu</h1><p>ChatGPT → 飞书云文档</p></div>
+<span class="badge">本地处理</span></header>
+<nav aria-label="功能"><button type="button" id="settingsBtn" aria-pressed="true">复制设置</button><button type="button" id="manualBtn" aria-pressed="false">手动转换</button></nav>
+<div class="variant">
+<label for="mode">表格格式</label>
+<select id="mode">
+<option value="md">Markdown 竖线源码</option>
+<option value="literal">表格代码块 · 防自动转换</option>
+<option value="rich">飞书可编辑表格 · 尝试</option>
+</select>
+</div>
+<p id="modeNote" class="hint"></p>
+<section id="settings">
+<div class="group">
+<label class="row"><span>去掉多余空行<small>标题、正文、表格之间只保留一次换行</small></span><input type="checkbox" role="switch" id="tight" checked></label>
+<label class="row"><span>公式并回正文<small>用 $$…$$ 包裹，不按长度另起一行</small></span><input type="checkbox" role="switch" id="inline" checked></label>
+<label class="row"><span>识别单美元公式<small>额外转换 $x$，含价格时建议关闭</small></span><input type="checkbox" role="switch" id="single"></label>
+</div>
+<div class="group extOnly">
+<label class="row"><span>选中后显示复制按钮</span><input type="checkbox" role="switch" id="float" checked></label>
+<label class="row"><span id="autoTitle">直接用 ⌘C 转换选区<small>仅限 ChatGPT 回答，不影响输入框</small></span><input type="checkbox" role="switch" id="auto"></label>
+</div>
+<div class="guide extOnly">
+<strong>选中文字后按 <kbd id="hotkey">⌥ ⇧ C</kbd></strong>
+<p>右键可复制公式、整表或整条回答。</p>
+</div>
+<p class="localOnly hint" hidden>当前为离线试用，设置只在本页有效。加载扩展后可从 ChatGPT 直接复制选区。</p>
+</section>
+<section id="manual" hidden>
+<div class="meta"><label for="source">粘贴 Markdown 片段</label><button id="sample" type="button">填入示例</button><button id="clear" type="button">清空</button></div>
+<textarea id="source" spellcheck="false" placeholder="例如，损失为 \[ L = \frac{1}{N} \sum_i e_i \]"></textarea>
+<div class="meta"><label for="output">纯文本预览</label><span id="counts"></span></div>
+<textarea id="output" readonly spellcheck="false" placeholder="转换结果会出现在这里"></textarea>
+<button id="copy" type="button" disabled>复制转换结果</button>
+</section>
+<output id="status" aria-live="polite"></output>
+</main>
+</body>
+</html>
